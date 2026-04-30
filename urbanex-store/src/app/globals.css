@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0f0f0f;
+  --surface: #151515;
+  --surface-soft: #1c1c1c;
+  --foreground: #ffffff;
+  --muted: #b6b0a7;
+  --accent: #c9a86a;
+  --accent-light: #e7e2d9;
+  --violet: #6f3cff;
+  --violet-soft: #8b5cf6;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+body {
+  background:
+    radial-gradient(circle at 82% 6%, rgba(111, 60, 255, 0.22), transparent 24%),
+    radial-gradient(circle at 12% 0%, rgba(201, 168, 106, 0.18), transparent 22%),
+    radial-gradient(circle at 18% 55%, rgba(139, 92, 246, 0.1), transparent 20%),
+    radial-gradient(circle at 50% 100%, rgba(201, 168, 106, 0.08), transparent 24%),
+    linear-gradient(180deg, #171411 0%, #111111 28%, #0e0e0e 56%, #0a0a0a 100%);
+  color: var(--foreground);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(201, 168, 106, 0.35);
+  color: #ffffff;
+}
+
+a,
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+}
+
+@layer utilities {
+  .container-shell {
+    @apply mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-16;
+  }
+
+  .section-space {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .glass-panel {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025)),
+      linear-gradient(120deg, rgba(201, 168, 106, 0.08), transparent 35%),
+      radial-gradient(circle at top right, rgba(139, 92, 246, 0.12), transparent 36%);
+    backdrop-filter: blur(20px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 24px 80px rgba(0, 0, 0, 0.28);
+  }
+
+  .section-divider-glow {
+    background: radial-gradient(circle, rgba(201, 168, 106, 0.14), transparent 68%);
+  }
+
+  .section-divider-violet {
+    background: radial-gradient(circle, rgba(111, 60, 255, 0.18), transparent 70%);
+  }
+
+  .noise-overlay {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity: 0.04;
+  }
+}
